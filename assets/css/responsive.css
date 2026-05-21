@@ -1,0 +1,186 @@
+@media (max-width: 980px) {
+  .header__phone {
+    display: none;
+  }
+
+  .header__inner {
+    position: relative;
+    height: 70px;
+  }
+
+  .nav {
+    display: none;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(100% + 10px);
+    z-index: 60;
+    margin-left: 0;
+    padding: 12px;
+    border: 1px solid rgba(234, 223, 206, 0.95);
+    border-radius: 24px;
+    background: rgba(255, 253, 248, 0.98);
+    box-shadow: 0 22px 60px rgba(61, 43, 26, 0.16);
+  }
+
+  .header.is-menu-open .nav {
+    display: grid;
+    gap: 6px;
+  }
+
+  .nav a {
+    padding: 13px 14px;
+    border-radius: 16px;
+    background: rgba(249, 244, 235, 0.72);
+  }
+
+  .nav a::after {
+    display: none;
+  }
+
+  .burger {
+    display: grid;
+    place-items: center;
+    margin-left: auto;
+  }
+
+  .hero__grid,
+  .lead-panel,
+  .kitchen-detail,
+  .promo {
+    grid-template-columns: 1fr;
+  }
+
+  .hero__visual,
+  .hero__visual img {
+    min-height: 380px;
+    height: 380px;
+  }
+
+  .quick-cats,
+  .benefits,
+  .cards-grid,
+  .style-grid,
+  .module-grid,
+  .steps,
+  .footer__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .filters {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .detail-panel {
+    position: static;
+  }
+
+  .topbar__links {
+    display: none;
+  }
+
+  .gallery-main img {
+    height: 380px;
+  }
+}
+
+@media (max-width: 620px) {
+  .container {
+    width: min(var(--max), calc(100% - 24px));
+  }
+
+  .section {
+    padding: 54px 0;
+  }
+
+  .topbar__inner {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .logo img {
+    width: 48px;
+    height: 48px;
+    border-radius: 15px;
+  }
+
+  .logo__name {
+    font-size: 13px;
+  }
+
+  .header .btn-primary {
+    display: none;
+  }
+
+  .hero {
+    padding: 36px 0 52px;
+  }
+
+  .hero h1 {
+    font-size: 42px;
+  }
+
+  .hero__note {
+    align-items: flex-start;
+    border-radius: 18px;
+  }
+
+  .hero__card {
+    grid-template-columns: 1fr;
+    position: static;
+    margin-top: -4px;
+    border-radius: 0;
+  }
+
+  .quick-cats,
+  .benefits,
+  .cards-grid,
+  .style-grid,
+  .module-grid,
+  .steps,
+  .faq,
+  .footer__grid,
+  .filters {
+    grid-template-columns: 1fr;
+  }
+
+  .product-card__actions {
+    flex-direction: column;
+  }
+
+  .section-head {
+    display: block;
+  }
+
+  .promo {
+    padding: 28px;
+    border-radius: 28px;
+  }
+
+  .footer__bottom {
+    display: block;
+  }
+
+  .lead-panel {
+    padding: 22px;
+    border-radius: 26px;
+  }
+
+  .detail-row {
+    display: block;
+  }
+
+  .btn {
+    width: 100%;
+  }
+}
+
+@media (max-width: 640px) {
+  .gallery-thumbs {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .gallery-thumb img {
+    height: 74px;
+  }
+}

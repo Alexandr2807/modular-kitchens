@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Каталог модульных кухонь</title>
+    <link rel="icon" type="image/webp" href="assets/img/logo.jpeg?v=20260522003806">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="assets/css/base.css?v=20260522003806" />
+    <link rel="stylesheet" href="assets/css/layout.css?v=20260522003806" />
+    <link rel="stylesheet" href="assets/css/components.css?v=20260522003806" />
+    <link rel="stylesheet" href="assets/css/responsive.css?v=20260522003806" />
+  </head>
+  <body>
+    <div class="topbar">
+      <div class="container topbar__inner">
+        <span>Екатеринбург · доставка по России</span>
+        <div class="topbar__links">
+          <a href="#">Бесплатный замерщик</a
+          ><a href="#">Гарантия от производителя</a
+          ><a href="#">Быстрый подбор кухни</a>
+        </div>
+      </div>
+    </div>
+    <header class="header">
+      <div class="container header__inner">
+        <a class="logo" href="index.html"
+          ><img src="assets/img/logo.jpeg?v=20260522003806" alt="Модульные кухни" />
+          <div>
+            <div class="logo__name">Модульные<br />кухни</div>
+            <div class="logo__sub">Екатеринбург</div>
+          </div></a
+        >
+        <nav class="nav">
+          <a href="catalog.html">Каталог</a><a href="index.html#styles">Стили</a
+          ><a href="index.html#work">Как работаем</a
+          ><a href="index.html#faq">FAQ</a
+          ><a href="index.html#contacts">Контакты</a>
+        </nav>
+        <div class="header__phone">
+          8 922 602-43-43<span>ежедневно 9:00–21:00</span>
+        </div>
+        <button
+          class="btn btn-primary"
+          data-open-lead
+          data-source="Шапка сайта"
+        >
+          Рассчитать кухню</button
+        ><button class="burger">☰</button>
+      </div>
+    </header>
+    <main>
+      <section class="section">
+        <div class="container">
+          <div class="breadcrumbs">
+            <a href="index.html">Главная</a> / Каталог
+          </div>
+          <h1 class="page-title">Каталог модульных кухонь</h1>
+          <p class="section-subtitle">
+            Выберите кухню, откройте подробную страницу и оставьте заявку.
+            Покупки и оплаты на сайте нет.
+          </p>
+          <div class="filters">
+            <select id="styleFilter">
+              <option value="">Все стили</option></select
+            ><select id="formFilter">
+              <option value="">Все формы</option></select
+            ><select id="priceFilter">
+              <option value="">Любая цена</option>
+              <option value="0-60000">до 60 000 ₽</option>
+              <option value="60000-90000">60 000–90 000 ₽</option>
+              <option value="90000-120000">90 000–120 000 ₽</option>
+              <option value="120000-999999">от 120 000 ₽</option></select
+            ><select id="colorFilter">
+              <option value="">Любой цвет</option></select
+            ><button class="btn btn-dark" id="resetFilters">Сбросить</button>
+          </div>
+          <div class="cards-grid" id="catalogGrid"></div>
+        </div>
+      </section>
+    </main>
+    <footer class="footer" id="contacts">
+      <div class="container">
+        <div class="footer__grid">
+          <div>
+            <a class="logo" href="index.html"
+              ><img src="assets/img/logo.jpeg?v=20260522003806" alt="Модульные кухни" />
+              <div>
+                <div class="logo__name">Модульные<br />кухни</div>
+                <div class="logo__sub">Екатеринбург и РФ</div>
+              </div></a
+            >
+            <p>
+              Сайт-каталог модульных кухонь. Подберем решение, рассчитаем
+              стоимость и отправим заявку менеджеру.
+            </p>
+          </div>
+          <div>
+            <h4>Каталог</h4>
+            <ul>
+              <li><a href="catalog.html">Все кухни</a></li>
+              <li><a href="catalog.html?form=Прямая">Прямые</a></li>
+              <li><a href="catalog.html?form=Угловая">Угловые</a></li>
+              <li><a href="catalog.html?style=Скандинавский">Сканди</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Покупателям</h4>
+            <ul>
+              <li><a href="index.html#work">Как работаем</a></li>
+              <li><a href="index.html#faq">Вопросы</a></li>
+              <li><a href="privacy.html">Политика</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Контакты</h4>
+            <ul>
+              <li><a href="tel:+79226024343">8 922 602-43-43</a></li>
+              <li>Екатеринбург</li>
+              <li>Доставка по России</li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer__bottom">
+          <span>© 2026 Модульные кухни</span
+          ><a href="privacy.html">Политика конфиденциальности</a>
+        </div>
+      </div>
+    </footer>
+    <div class="modal" id="leadModal">
+      <div class="modal__box">
+        <button class="modal__close" type="button" aria-label="Закрыть">
+          ×
+        </button>
+        <p class="section-kicker">Заявка</p>
+        <h2 id="modalTitle">Рассчитать кухню</h2>
+        <p class="muted" id="modalSubtitle">
+          Оставьте контакты — менеджер уточнит детали и поможет с подбором.
+        </p>
+        <form class="form" id="leadForm">
+          <input type="hidden" name="kitchen" id="leadKitchen" /><input
+            type="hidden"
+            name="price"
+            id="leadPrice"
+          /><input type="hidden" name="style" id="leadStyle" /><input
+            type="hidden"
+            name="kitchen_form"
+            id="leadKitchenForm"
+          /><input
+            type="hidden"
+            name="source"
+            id="leadSource"
+            value="Сайт / общая форма"
+          /><input name="name" placeholder="Ваше имя" required /><input
+            name="phone"
+            placeholder="Телефон"
+            required
+          /><input
+            name="city"
+            placeholder="Город"
+            value="Екатеринбург"
+          /><textarea
+            name="comment"
+            placeholder="Комментарий: размер кухни, форма, бюджет, пожелания"
+          ></textarea
+          ><button class="btn btn-primary" type="submit">
+            Отправить заявку
+          </button>
+          <div class="status" id="formStatus"></div>
+          <small class="muted"
+            >Нажимая кнопку, вы соглашаетесь с политикой
+            конфиденциальности.</small
+          >
+        </form>
+      </div>
+    </div>
+    <script src="assets/js/config.js?v=20260522003806"></script>
+    <script src="assets/js/data.js?v=20260522003806"></script>
+    <script src="assets/js/catalog-api.js?v=20260522003806"></script>
+    <script src="assets/js/form.js?v=20260522003806"></script>
+    <script src="assets/js/catalog.js?v=20260522003806"></script>
+  </body>
+</html>

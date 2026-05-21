@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Кухня</title>
+    <link rel="icon" type="image/webp" href="assets/img/logo.jpeg?v=20260522003806">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="assets/css/base.css?v=20260522003806" />
+    <link rel="stylesheet" href="assets/css/layout.css?v=20260522003806" />
+    <link rel="stylesheet" href="assets/css/components.css?v=20260522003806" />
+    <link rel="stylesheet" href="assets/css/responsive.css?v=20260522003806" />
+  </head>
+  <body>
+    <div class="topbar">
+      <div class="container topbar__inner">
+        <span>Екатеринбург · доставка по России</span>
+        <div class="topbar__links">
+          <a href="#">Бесплатный замерщик</a
+          ><a href="#">Гарантия от производителя</a
+          ><a href="#">Быстрый подбор кухни</a>
+        </div>
+      </div>
+    </div>
+    <header class="header">
+      <div class="container header__inner">
+        <a class="logo" href="index.html"
+          ><img src="assets/img/logo.jpeg?v=20260522003806" alt="Модульные кухни" />
+          <div>
+            <div class="logo__name">Модульные<br />кухни</div>
+            <div class="logo__sub">Екатеринбург</div>
+          </div></a
+        >
+        <nav class="nav">
+          <a href="catalog.html">Каталог</a><a href="index.html#styles">Стили</a
+          ><a href="index.html#work">Как работаем</a
+          ><a href="index.html#faq">FAQ</a
+          ><a href="index.html#contacts">Контакты</a>
+        </nav>
+        <div class="header__phone">
+          8 922 602-43-43<span>ежедневно 9:00–21:00</span>
+        </div>
+        <button
+          class="btn btn-primary"
+          data-open-lead
+          data-source="Шапка сайта"
+        >
+          Рассчитать кухню</button
+        ><button class="burger">☰</button>
+      </div>
+    </header>
+    <main>
+      <section class="section">
+        <div class="container">
+          <div class="breadcrumbs">
+            <a href="index.html">Главная</a> /
+            <a href="catalog.html">Каталог</a> /
+            <span id="crumbTitle">Кухня</span>
+          </div>
+          <div class="kitchen-detail">
+            <div>
+              <div class="gallery-main">
+                <img id="kitchenImage" src="" alt="" />
+              </div>
+              <div class="gallery-thumbs" id="kitchenGalleryThumbs"></div>
+              <section class="section" style="padding-bottom: 0">
+                <h2 class="section-title" style="font-size: 36px">Описание</h2>
+                <p id="kitchenDescription" class="section-subtitle"></p>
+                <ul class="feature-list" id="kitchenFeatures"></ul>
+              </section>
+            </div>
+            <aside class="detail-panel">
+              <p class="section-kicker">Модульная кухня</p>
+              <h1 class="page-title" id="kitchenTitle">Кухня</h1>
+              <div class="price" id="kitchenPrice"></div>
+              <div class="detail-list">
+                <div class="detail-row">
+                  <span>Стиль</span><b id="kitchenStyle"></b>
+                </div>
+                <div class="detail-row">
+                  <span>Форма</span><b id="kitchenForm"></b>
+                </div>
+                <div class="detail-row">
+                  <span>Размер</span><b id="kitchenSize"></b>
+                </div>
+                <div class="detail-row">
+                  <span>Цвет</span><b id="kitchenColor"></b>
+                </div>
+                <div class="detail-row">
+                  <span>Материалы</span><b id="kitchenMaterials"></b>
+                </div>
+              </div>
+              <button
+                class="btn btn-primary"
+                style="width: 100%"
+                id="requestKitchen"
+              >
+                Оставить заявку на эту кухню
+              </button>
+              <p class="muted">
+                Менеджер уточнит размеры, комплектацию и итоговую стоимость.
+              </p>
+            </aside>
+          </div>
+        </div>
+      </section>
+      <section class="section">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <p class="section-kicker">Похожие</p>
+              <h2 class="section-title">Другие кухни</h2>
+            </div>
+            <a class="link" href="catalog.html">В каталог →</a>
+          </div>
+          <div class="cards-grid" id="relatedGrid"></div>
+        </div>
+      </section>
+    </main>
+    <footer class="footer" id="contacts">
+      <div class="container">
+        <div class="footer__grid">
+          <div>
+            <a class="logo" href="index.html"
+              ><img src="assets/img/logo.jpeg?v=20260522003806" alt="Модульные кухни" />
+              <div>
+                <div class="logo__name">Модульные<br />кухни</div>
+                <div class="logo__sub">Екатеринбург и РФ</div>
+              </div></a
+            >
+            <p>
+              Сайт-каталог модульных кухонь. Подберем решение, рассчитаем
+              стоимость и отправим заявку менеджеру.
+            </p>
+          </div>
+          <div>
+            <h4>Каталог</h4>
+            <ul>
+              <li><a href="catalog.html">Все кухни</a></li>
+              <li><a href="catalog.html?form=Прямая">Прямые</a></li>
+              <li><a href="catalog.html?form=Угловая">Угловые</a></li>
+              <li><a href="catalog.html?style=Скандинавский">Сканди</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Покупателям</h4>
+            <ul>
+              <li><a href="index.html#work">Как работаем</a></li>
+              <li><a href="index.html#faq">Вопросы</a></li>
+              <li><a href="privacy.html">Политика</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Контакты</h4>
+            <ul>
+              <li><a href="tel:+79226024343">8 922 602-43-43</a></li>
+              <li>Екатеринбург</li>
+              <li>Доставка по России</li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer__bottom">
+          <span>© 2026 Модульные кухни</span
+          ><a href="privacy.html">Политика конфиденциальности</a>
+        </div>
+      </div>
+    </footer>
+    <div class="modal" id="leadModal">
+      <div class="modal__box">
+        <button class="modal__close" type="button" aria-label="Закрыть">
+          ×
+        </button>
+        <p class="section-kicker">Заявка</p>
+        <h2 id="modalTitle">Рассчитать кухню</h2>
+        <p class="muted" id="modalSubtitle">
+          Оставьте контакты — менеджер уточнит детали и поможет с подбором.
+        </p>
+        <form class="form" id="leadForm">
+          <input type="hidden" name="kitchen" id="leadKitchen" /><input
+            type="hidden"
+            name="price"
+            id="leadPrice"
+          /><input type="hidden" name="style" id="leadStyle" /><input
+            type="hidden"
+            name="kitchen_form"
+            id="leadKitchenForm"
+          /><input
+            type="hidden"
+            name="source"
+            id="leadSource"
+            value="Сайт / общая форма"
+          /><input name="name" placeholder="Ваше имя" required /><input
+            name="phone"
+            placeholder="Телефон"
+            required
+          /><input
+            name="city"
+            placeholder="Город"
+            value="Екатеринбург"
+          /><textarea
+            name="comment"
+            placeholder="Комментарий: размер кухни, форма, бюджет, пожелания"
+          ></textarea
+          ><button class="btn btn-primary" type="submit">
+            Отправить заявку
+          </button>
+          <div class="status" id="formStatus"></div>
+          <small class="muted"
+            >Нажимая кнопку, вы соглашаетесь с политикой
+            конфиденциальности.</small
+          >
+        </form>
+      </div>
+    </div>
+    <script src="assets/js/config.js?v=20260522003806"></script>
+    <script src="assets/js/data.js?v=20260522003806"></script>
+    <script src="assets/js/catalog-api.js?v=20260522003806"></script>
+    <script src="assets/js/form.js?v=20260522003806"></script>
+    <script src="assets/js/kitchen.js?v=20260522003806"></script>
+  </body>
+</html>

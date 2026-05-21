@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Админ-панель каталога кухонь</title>
+  <link rel="icon" type="image/webp" href="assets/img/logo.jpeg?v=20260522003806">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/base.css?v=20260522003806">
+  <link rel="stylesheet" href="assets/css/admin.css?v=20260522003806">
+</head>
+<body class="admin-page">
+  <header class="admin-header">
+    <div class="admin-container admin-header__inner">
+      <a class="admin-logo" href="index.html" target="_blank" rel="noopener">
+        <img src="assets/img/logo.jpeg?v=20260522003806" alt="Модульные кухни">
+        <span>Админ-панель каталога</span>
+      </a>
+      <div class="admin-header__actions">
+        <a class="admin-link" href="catalog.html" target="_blank" rel="noopener">Открыть каталог</a>
+        <button class="admin-button admin-button--ghost" type="button" id="reloadCatalogButton">Обновить список</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="admin-main">
+    <section class="admin-container admin-hero">
+      <div>
+        <p class="admin-kicker">Google Sheets + Google Drive</p>
+        <h1>Управление кухнями без кода</h1>
+        <p>Добавляйте кухни, меняйте цены, описания, статусы и фото. Данные сохраняются в Google Sheets, изображения загружаются в Google Drive.</p>
+      </div>
+      <div class="admin-note">
+        <b>Важно</b>
+        <span>Эта страница не должна быть в меню сайта. Доступ защищается паролем, который проверяет Apps Script.</span>
+      </div>
+    </section>
+
+    <section class="admin-container admin-grid">
+      <aside class="admin-card admin-card--sticky">
+        <h2>Подключение</h2>
+        <p class="admin-muted">Введите пароль администратора из Apps Script Properties.</p>
+
+        <label class="admin-field">
+          <span>Пароль администратора</span>
+          <input type="password" id="adminPassword" autocomplete="current-password" placeholder="Введите пароль">
+        </label>
+
+        <button class="admin-button admin-button--primary" type="button" id="loginButton">Войти и загрузить кухни</button>
+        <button class="admin-button admin-button--ghost" type="button" id="clearPasswordButton">Сбросить пароль</button>
+
+        <div class="admin-status" id="adminStatus">Панель готова к подключению.</div>
+
+        <div class="admin-help">
+          <h3>Что можно делать</h3>
+          <ul>
+            <li>Добавлять новые кухни</li>
+            <li>Редактировать цену и описание</li>
+            <li>Загружать главное фото и галерею</li>
+            <li>Скрывать кухни с сайта</li>
+            <li>Отмечать хит, новинку и акцию</li>
+          </ul>
+        </div>
+      </aside>
+
+      <section class="admin-content">
+        <div class="admin-stats">
+          <article>
+            <span id="totalCount">0</span>
+            <p>всего кухонь</p>
+          </article>
+          <article>
+            <span id="activeCount">0</span>
+            <p>активны на сайте</p>
+          </article>
+          <article>
+            <span id="hiddenCount">0</span>
+            <p>скрыты</p>
+          </article>
+        </div>
+
+        <div class="admin-card">
+          <div class="admin-section-head">
+            <div>
+              <p class="admin-kicker">Список</p>
+              <h2>Кухни в каталоге</h2>
+            </div>
+            <button class="admin-button admin-button--primary" type="button" id="newKitchenButton">+ Новая кухня</button>
+          </div>
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Фото</th>
+                  <th>Название</th>
+                  <th>Цена</th>
+                  <th>Стиль / форма</th>
+                  <th>Статус</th>
+                  <th>Действия</th>
+                </tr>
+              </thead>
+              <tbody id="kitchensTableBody">
+                <tr>
+                  <td colspan="6" class="admin-empty">Введите пароль и загрузите список кухонь.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <form class="admin-card admin-form" id="kitchenForm">
+          <div class="admin-section-head">
+            <div>
+              <p class="admin-kicker">Редактор</p>
+              <h2 id="formTitle">Новая кухня</h2>
+            </div>
+            <button class="admin-button admin-button--ghost" type="button" id="resetFormButton">Очистить форму</button>
+          </div>
+
+          <div class="admin-form-grid">
+            <label class="admin-field">
+              <span>ID кухни</span>
+              <input name="id" id="kitchenId" placeholder="Например: scandi-light">
+              <small>Можно оставить пустым — ID создастся из названия.</small>
+            </label>
+
+            <label class="admin-field">
+              <span>Название *</span>
+              <input name="title" id="kitchenTitle" required placeholder="Например: Сканди Лайт">
+            </label>
+
+            <label class="admin-field">
+              <span>Цена от *</span>
+              <input name="price" id="kitchenPrice" required inputmode="numeric" placeholder="84900">
+            </label>
+
+            <label class="admin-field">
+              <span>Порядок вывода</span>
+              <input name="order" id="kitchenOrder" inputmode="numeric" placeholder="1">
+            </label>
+
+            <label class="admin-field">
+              <span>Стиль</span>
+              <input name="style" id="kitchenStyle" placeholder="Современный">
+            </label>
+
+            <label class="admin-field">
+              <span>Форма</span>
+              <input name="form" id="kitchenFormType" placeholder="Прямая / Угловая / П-образная">
+            </label>
+
+            <label class="admin-field">
+              <span>Цвет</span>
+              <input name="color" id="kitchenColor" placeholder="Белый / дуб">
+            </label>
+
+            <label class="admin-field">
+              <span>Размер</span>
+              <input name="size" id="kitchenSize" placeholder="240 см">
+            </label>
+
+            <label class="admin-field admin-field--wide">
+              <span>Материал</span>
+              <input name="materials" id="kitchenMaterials" placeholder="ЛДСП / МДФ, фурнитура с плавным ходом">
+            </label>
+
+            <label class="admin-field admin-field--wide">
+              <span>Краткое описание</span>
+              <textarea name="description" id="kitchenDescription" rows="3" placeholder="Короткий текст для карточки каталога"></textarea>
+            </label>
+
+            <label class="admin-field admin-field--wide">
+              <span>Полное описание</span>
+              <textarea name="fullDescription" id="kitchenFullDescription" rows="5" placeholder="Описание для страницы кухни"></textarea>
+            </label>
+
+            <label class="admin-field admin-field--wide">
+              <span>Преимущества</span>
+              <textarea name="features" id="kitchenFeatures" rows="3" placeholder="Пишите через точку с запятой: удобное хранение; светлые фасады; подходит для квартиры"></textarea>
+            </label>
+
+            <label class="admin-field admin-field--wide">
+              <span>Комплектация</span>
+              <textarea name="baseSet" id="kitchenBaseSet" rows="3" placeholder="нижние и верхние модули; столешница; фурнитура"></textarea>
+            </label>
+
+            <label class="admin-field admin-field--wide">
+              <span>Текущее главное фото / ссылка</span>
+              <input name="mainImage" id="kitchenMainImage" placeholder="Будет заполнено автоматически после загрузки фото">
+            </label>
+
+            <label class="admin-field admin-field--wide">
+              <span>Загрузить новое главное фото</span>
+              <input type="file" id="mainImageFile" accept="image/*">
+              <small>Если выбрать файл, он загрузится в Google Drive и заменит главное фото.</small>
+            </label>
+
+            <label class="admin-field admin-field--wide">
+              <span>Галерея / ссылки через запятую</span>
+              <textarea name="gallery" id="kitchenGallery" rows="3" placeholder="Можно оставить пустым или вставить ссылки через запятую"></textarea>
+            </label>
+
+            <label class="admin-field admin-field--wide">
+              <span>Добавить фото в галерею</span>
+              <input type="file" id="galleryFiles" accept="image/*" multiple>
+              <small>Новые фото добавятся к уже указанным ссылкам.</small>
+            </label>
+          </div>
+
+          <div class="admin-checks">
+            <label><input type="checkbox" id="kitchenIsActive" checked> Активна на сайте</label>
+            <label><input type="checkbox" id="kitchenIsHit"> Хит</label>
+            <label><input type="checkbox" id="kitchenIsNew"> Новинка</label>
+            <label><input type="checkbox" id="kitchenIsSale"> Акция</label>
+          </div>
+
+          <div class="admin-form-actions">
+            <button class="admin-button admin-button--primary" type="submit" id="saveKitchenButton">Сохранить кухню</button>
+            <button class="admin-button admin-button--danger" type="button" id="deactivateKitchenButton">Скрыть с сайта</button>
+          </div>
+        </form>
+      </section>
+    </section>
+  </main>
+
+  <script src="assets/js/config.js?v=20260522003806"></script>
+  <script src="assets/js/catalog-api.js?v=20260522003806"></script>
+  <script src="assets/js/admin.js?v=20260522003806"></script>
+</body>
+</html>
